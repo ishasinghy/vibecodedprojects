@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYPHAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Unbounded:wght@900&family=Bagel+Fat+One&family=Rubik+Mono+One&family=Fraunces:ital,wght@1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="intro">
+  <h1>hyphae</h1>
+  <p>a mind made of slime mold.<br>feed it a word. watch it think.</p>
+</div>
+
+<div id="caption"></div>
+
+<nav id="tools">
+  <button data-tool="feed" class="on"><b>F</b>feed</button>
+  <button data-tool="void"><b>V</b>void</button>
+  <button data-tool="swirl"><b>S</b>swirl</button>
+  <button data-tool="burst"><b>B</b>burst</button>
+</nav>
+
+<form id="wordform" autocomplete="off">
+  <input id="word" type="text" maxlength="24" placeholder="type a word · enter" spellcheck="false">
+</form>
+
+<aside id="hud">
+  <div class="line" id="stat"></div>
+  <div class="keys">
+    <span><b>1–5</b> species</span><span><b>tab</b> palette</span><span><b>space</b> pause</span>
+    <span><b>X</b> wipe food/void</span><span><b>N</b> new life</span><span><b>K</b> save</span><span><b>H</b> hide</span>
+  </div>
+</aside>
+
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

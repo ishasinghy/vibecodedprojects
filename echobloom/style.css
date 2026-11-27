@@ -1,0 +1,70 @@
+:root { --fg: #f4efff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #05030a; color: var(--fg); cursor: none; }
+
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#words { position: fixed; inset: 0; pointer-events: none; overflow: hidden; mix-blend-mode: difference; }
+.word {
+  position: absolute; white-space: nowrap;
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+  color: #fff; transform: translate(-50%, -50%);
+  animation: drift var(--life, 4s) cubic-bezier(.2,.7,.2,1) forwards;
+  letter-spacing: -0.02em;
+}
+.word.alt { font-family: 'Unbounded', sans-serif; font-style: normal; font-weight: 200; letter-spacing: .3em; text-transform: uppercase; }
+.word.bold { font-family: 'Syne', sans-serif; font-style: normal; font-weight: 800; }
+@keyframes drift {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(var(--r0, 0deg)); filter: blur(14px); }
+  15%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -120px))) scale(1.5) rotate(var(--r1, 0deg)); filter: blur(10px); }
+}
+
+#title { position: fixed; left: 3vmin; bottom: 3vmin; pointer-events: none; mix-blend-mode: difference; }
+#title h1 {
+  font-family: 'Unbounded', sans-serif; font-weight: 200; font-size: clamp(28px, 7vw, 96px);
+  line-height: .9; letter-spacing: -0.04em;
+}
+#title h1 span { font-weight: 900; }
+#mood { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: clamp(14px, 2vw, 26px); margin-top: .6em; opacity: .85; }
+
+#hud {
+  position: fixed; right: 3vmin; top: 3vmin; width: 210px; padding: 14px 16px;
+  font-family: 'Space Mono', monospace; font-size: 11px; line-height: 1.9;
+  background: rgba(8, 4, 20, .35); backdrop-filter: blur(14px) saturate(1.6); -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 14px; transition: opacity .5s, transform .5s;
+}
+#hud.off { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+#hud .row { display: flex; justify-content: space-between; gap: 10px; }
+#hud b { font-weight: 700; letter-spacing: .08em; }
+#hud i { font-style: normal; opacity: .6; text-align: right; }
+#hud .stat { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.25); opacity: .75; font-size: 10px; letter-spacing: .1em; }
+
+#cursor {
+  position: fixed; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  border: 1px solid #fff; mix-blend-mode: difference; pointer-events: none; z-index: 20;
+  transition: width .25s, height .25s, margin .25s, background .25s;
+}
+#cursor.down { width: 70px; height: 70px; margin: -35px 0 0 -35px; background: #fff; }
+
+#gate {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle at 50% 40%, #2a0f4d 0%, #05030a 70%);
+  transition: opacity 1.4s ease, visibility 1.4s; cursor: default;
+}
+#gate.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+#gate h2 { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(40px, 11vw, 150px); letter-spacing: -0.05em; line-height: .9;
+  background: linear-gradient(90deg, #ff4fd8, #7a5cff, #2ee6d6, #ffd36b, #ff4fd8); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: slide 8s linear infinite; }
+#gate h2 em { font-family: 'Fraunces', serif; font-weight: 300; letter-spacing: -0.03em; }
+@keyframes slide { to { background-position: 300% 0; } }
+#gate p { font-family: 'Fraunces', serif; font-style: italic; font-weight: 300; font-size: clamp(16px, 2.2vw, 28px); margin: 2em 0; opacity: .8; }
+#gate button {
+  font-family: 'Syne', sans-serif; font-weight: 800; letter-spacing: .25em; font-size: 14px; color: #fff; cursor: pointer;
+  padding: 18px 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: rgba(255,255,255,.06);
+  transition: background .3s, color .3s, letter-spacing .4s;
+}
+#gate button:hover { background: #fff; color: #05030a; letter-spacing: .4em; }
+#gate small { display: block; margin-top: 2em; font-family: 'Space Mono', monospace; font-size: 11px; opacity: .45; letter-spacing: .15em; }
+
+@media (max-width: 600px) { #hud { display: none; } }

@@ -1,0 +1,51 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #07040d; color: #fff; cursor: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#ring {
+  position: fixed; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.7); mix-blend-mode: difference;
+  pointer-events: none; transform: translate(-50%, -50%);
+  transition: width .15s, height .15s, background .15s;
+}
+#ring.down { background: rgba(255,255,255,.9); }
+
+.brand {
+  position: fixed; right: 26px; top: 22px;
+  font-family: 'Major Mono Display', monospace; font-size: 15px; letter-spacing: .08em;
+  mix-blend-mode: difference; pointer-events: none;
+}
+.species {
+  position: fixed; left: 26px; top: 18px;
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: clamp(28px, 4.5vw, 64px); line-height: 1; letter-spacing: -.02em;
+  mix-blend-mode: difference; pointer-events: none;
+}
+
+.typed {
+  position: fixed; left: 50%; bottom: 12vh; transform: translateX(-50%);
+  font-family: 'Fraunces', serif; font-style: italic; font-weight: 900;
+  font-size: clamp(40px, 11vw, 170px); letter-spacing: -.03em; white-space: nowrap;
+  mix-blend-mode: difference; pointer-events: none; min-height: 1em;
+}
+.typed::after {
+  content: ''; display: inline-block; width: .05em; height: .8em; margin-left: .06em;
+  background: #fff; vertical-align: -.05em; animation: blink 1s steps(1) infinite;
+}
+.typed.flash { animation: planted .5s ease-out; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes planted { from { opacity: 1; transform: translateX(-50%) scale(1); }
+                     to   { opacity: 0; transform: translateX(-50%) scale(1.6); } }
+
+.hint {
+  position: fixed; left: 26px; bottom: 20px; right: 26px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .06em;
+  color: rgba(255,255,255,.5); pointer-events: none; transition: opacity 1.2s;
+}
+.hint span { color: #fff; border-bottom: 1px solid rgba(255,255,255,.4); }
+.hint.gone { opacity: 0; }
+
+.fail {
+  display: none; position: fixed; inset: 0; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace; background: #07040d; z-index: 5;
+}

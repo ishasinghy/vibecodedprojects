@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyrograph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Playfair+Display:ital,wght@1,500&family=Red+Hat+Mono:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="trail"></canvas>
+<canvas id="top"></canvas>
+
+<div class="title">Gyro<br>graph</div>
+<div class="count" id="count">18</div>
+<div class="label">circles</div>
+<div class="shape" id="shape">heart</div>
+
+<div class="keys" id="keys">
+  <span>drag</span> draw your own shape &nbsp;·&nbsp; <span>scroll</span> more / fewer circles &nbsp;·&nbsp; <span>1–5</span> shapes &nbsp;·&nbsp;
+  <span>↑ ↓</span> speed &nbsp;·&nbsp; <span>space</span> pause &nbsp;·&nbsp; <span>c</span> colour &nbsp;·&nbsp; <span>h</span> hide
+</div>
+
+<div class="intro" id="intro">
+  <div class="big">Gyro<br>graph</div>
+  <small>every drawing is a stack of circles.<br>draw something. they'll remember it.<br><br>click to begin</small>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

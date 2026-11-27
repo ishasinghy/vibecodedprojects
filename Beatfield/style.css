@@ -1,0 +1,38 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #000; color: #fff; cursor: crosshair; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.title {
+  position: fixed; left: 24px; top: 14px;
+  font-family: 'Monoton', cursive; font-size: clamp(34px, 7vw, 104px); line-height: 1;
+  mix-blend-mode: difference; pointer-events: none; user-select: none;
+}
+.beat {
+  position: fixed; right: 26px; top: 24px; text-align: right;
+  font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: clamp(14px, 2.2vw, 30px);
+  letter-spacing: .08em; mix-blend-mode: difference; pointer-events: none; white-space: nowrap;
+}
+.layers {
+  position: fixed; left: 26px; bottom: 54px;
+  font-family: 'Azeret Mono', monospace; font-size: 11px; line-height: 1.7;
+  mix-blend-mode: difference; pointer-events: none; transition: opacity .4s;
+}
+.keys {
+  position: fixed; left: 26px; right: 26px; bottom: 20px;
+  font-family: 'Azeret Mono', monospace; font-size: 11px; letter-spacing: .04em;
+  mix-blend-mode: difference; pointer-events: none; transition: opacity .4s;
+}
+.keys span { border-bottom: 1px solid #fff; }
+.off { opacity: 0 !important; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 10; background: #000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  transition: opacity 1.2s, transform 1.2s;
+}
+.intro .big { font-family: 'Monoton', cursive; font-size: clamp(60px, 18vw, 260px); line-height: 1; }
+.intro small {
+  margin-top: 32px; font-family: 'Azeret Mono', monospace; font-size: 12px; letter-spacing: .12em;
+  line-height: 1.8; opacity: .65; text-transform: uppercase;
+}
+.intro.gone { opacity: 0; transform: scale(1.4); pointer-events: none; }

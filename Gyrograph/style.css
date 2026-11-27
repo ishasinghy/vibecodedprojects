@@ -1,0 +1,44 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #06040c; color: #fff; cursor: crosshair; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#top { pointer-events: none; }
+
+.title {
+  position: fixed; left: 24px; top: 14px;
+  font-family: 'Bagel Fat One', sans-serif; font-size: clamp(32px, 6vw, 88px); line-height: .92;
+  mix-blend-mode: difference; pointer-events: none; user-select: none;
+}
+.count {
+  position: fixed; right: 28px; top: 8px; text-align: right;
+  font-family: 'Bagel Fat One', sans-serif; font-size: clamp(60px, 12vw, 180px); line-height: 1;
+  mix-blend-mode: difference; pointer-events: none; font-variant-numeric: tabular-nums;
+}
+.label {
+  position: fixed; right: 32px; top: calc(8px + clamp(60px, 12vw, 180px));
+  font-family: 'Red Hat Mono', monospace; font-weight: 300; font-size: 12px; letter-spacing: .5em; text-transform: uppercase;
+  mix-blend-mode: difference; pointer-events: none;
+}
+.shape {
+  position: fixed; left: 28px; bottom: 56px;
+  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: clamp(30px, 5vw, 70px); line-height: 1;
+  mix-blend-mode: difference; pointer-events: none;
+}
+.keys {
+  position: fixed; left: 26px; right: 26px; bottom: 18px;
+  font-family: 'Red Hat Mono', monospace; font-weight: 300; font-size: 11px; line-height: 1.8;
+  mix-blend-mode: difference; pointer-events: none; transition: opacity .5s;
+}
+.keys span { border-bottom: 1px solid #fff; }
+.off { opacity: 0; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 10; background: #06040c;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  transition: opacity 1.4s, transform 1.4s, filter 1.4s;
+}
+.intro .big { font-family: 'Bagel Fat One', sans-serif; font-size: clamp(60px, 16vw, 230px); line-height: .9; }
+.intro small {
+  margin-top: 30px; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500;
+  font-size: clamp(18px, 2.6vw, 30px); line-height: 1.5; opacity: .75;
+}
+.intro.gone { opacity: 0; transform: rotate(40deg) scale(1.6); filter: blur(18px); pointer-events: none; }

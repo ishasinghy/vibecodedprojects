@@ -1,0 +1,32 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #060709; color: #e8e2d0; cursor: crosshair; }
+canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#top { position: fixed; top: 26px; left: 34px; pointer-events: none; transition: opacity .6s; }
+#top h1 { font-family: 'Italiana', serif; font-weight: 400; font-size: clamp(34px, 5vw, 68px); letter-spacing: .28em; line-height: 1; text-transform: uppercase; }
+#info { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; margin-top: 12px; opacity: .7; }
+
+#toast {
+  position: fixed; left: 0; right: 0; top: 18%; text-align: center; pointer-events: none;
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: clamp(30px, 5vw, 72px);
+  opacity: 0;
+}
+#toast.show { animation: toast 2.2s ease-out forwards; }
+@keyframes toast { 0% { opacity: 0; transform: translateY(10px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+#intro {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  pointer-events: none; transition: opacity 1.4s, filter 1.4s;
+}
+#intro .big { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(40px, 8vw, 120px); line-height: .95; margin-top: 22vh; }
+#intro .small { font-family: 'DM Mono', monospace; margin-top: 22px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; animation: pulse 2.4s ease-in-out infinite; }
+#intro.gone { opacity: 0; filter: blur(24px); }
+@keyframes pulse { 50% { opacity: .25; } }
+
+#keys {
+  position: fixed; left: 34px; right: 34px; bottom: 20px; display: flex; flex-wrap: wrap; gap: 6px 20px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  pointer-events: none; opacity: .55; transition: opacity .6s;
+}
+#keys b { font-weight: 400; border-bottom: 1px solid currentColor; margin-right: 5px; }
+body.hide #top, body.hide #keys { opacity: 0; }

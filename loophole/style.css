@@ -1,0 +1,24 @@
+:root { --ink: #f2eee6; --dim: rgba(242,238,230,.5); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #05040c; color: var(--ink); font-family: 'Space Mono', monospace; }
+body.paper { --ink: #1c1a16; --dim: rgba(28,26,22,.5); background: #efe8da; }
+
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+
+#intro { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; transition: opacity 1.8s ease; mix-blend-mode: difference; color: #fff; }
+#intro.gone { opacity: 0; }
+#intro h1 { font-family: 'Monoton', cursive; font-weight: 400; font-size: clamp(54px, 13vw, 190px); letter-spacing: .02em; line-height: 1; }
+#intro p { font-size: clamp(11px, 1.3vw, 14px); letter-spacing: .14em; line-height: 2; margin-top: 1.4em; opacity: .8; }
+
+#say { position: fixed; left: 50%; bottom: 5vmin; transform: translateX(-50%); text-align: center; pointer-events: none; opacity: 0; transition: opacity .9s; mix-blend-mode: difference; color: #fff; white-space: nowrap; }
+#say.show { opacity: 1; }
+#say span { display: block; font-family: 'Fraunces', serif; font-style: italic; font-weight: 900; font-size: clamp(28px, 5vw, 64px); letter-spacing: -.02em; }
+#say small { display: block; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .7; margin-top: .4em; }
+
+#hint { position: fixed; left: 3vmin; bottom: 3vmin; font-size: 10.5px; line-height: 1.9; letter-spacing: .06em; color: var(--ink); mix-blend-mode: difference; transition: opacity .5s; }
+#hint.off { opacity: 0; }
+#hint b { font-weight: 700; display: inline-block; min-width: 5.2em; }
+#hint div { opacity: .6; }
+#hint #stat { opacity: .9; margin-top: .6em; padding-top: .6em; border-top: 1px dashed rgba(255,255,255,.4); }
+
+@media (max-width: 700px) { #hint div:not(#stat) { display: none; } }

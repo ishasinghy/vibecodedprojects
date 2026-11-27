@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lichenscript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,900&family=Major+Mono+Display&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ring"></div>
+
+<div class="brand">LICHENSCRIPT</div>
+<div class="species" id="species">CORAL</div>
+
+<div class="typed" id="typed"></div>
+
+<div class="hint" id="hint">
+  <span>type</span> a word &nbsp;·&nbsp; <span>enter</span> plants it where your cursor is &nbsp;·&nbsp;
+  <span>drag</span> to paint &nbsp;·&nbsp; <span>tab</span> change species &nbsp;·&nbsp;
+  <span>scroll</span> brush &nbsp;·&nbsp; <span>esc</span> wipe
+</div>
+
+<div class="fail" id="fail">This piece needs WebGL2 with float render targets.</div>
+
+<script src="main.js"></script>
+</body>
+</html>

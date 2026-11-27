@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHOBLOOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;500;900&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,700&family=Space+Mono:wght@400;700&family=Syne:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="words"></div>
+
+<header id="title">
+  <h1>ECHO<span>BLOOM</span></h1>
+  <p id="mood">—</p>
+</header>
+
+<aside id="hud">
+  <div class="row"><b>drag</b><i>paint ripples</i></div>
+  <div class="row"><b>click</b><i>sing a note</i></div>
+  <div class="row"><b>hold</b><i>gravity well</i></div>
+  <div class="row"><b>scroll</b><i>warp the field</i></div>
+  <div class="row"><b>1–6</b><i>palettes</i></div>
+  <div class="row"><b>← →</b><i>symmetry</i></div>
+  <div class="row"><b>space</b><i>freeze time</i></div>
+  <div class="row"><b>M</b><i>listen (mic)</i></div>
+  <div class="row"><b>R</b><i>random dream</i></div>
+  <div class="row"><b>S</b><i>save frame</i></div>
+  <div class="row"><b>H</b><i>hide this</i></div>
+  <div class="stat" id="stat"></div>
+</aside>
+
+<div id="gate">
+  <div class="gate-inner">
+    <h2>ECHO<em>bloom</em></h2>
+    <p>an instrument made of light.<br>everything you touch answers back.</p>
+    <button id="enter">ENTER THE BLOOM</button>
+    <small>sound on · headphones recommended</small>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

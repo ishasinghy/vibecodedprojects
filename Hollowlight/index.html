@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollowlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Hairline&family=DM+Serif+Display:ital@1&family=Chivo+Mono:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="title">HOLLOWLIGHT</div>
+<div class="fam" id="fam">Mandelbrot</div>
+<div class="sub" id="sub">julia</div>
+<pre class="readout" id="readout"></pre>
+
+<div class="keys" id="keys">
+  <span>move</span> reshape &nbsp;·&nbsp; <span>scroll</span> dive &nbsp;·&nbsp; <span>drag</span> pan &nbsp;·&nbsp; <span>dbl-click</span> surface &nbsp;·&nbsp;
+  <span>1–4</span> family &nbsp;·&nbsp; <span>j</span> julia / map &nbsp;·&nbsp; <span>c</span> colour &nbsp;·&nbsp; <span>space</span> auto-drift <span id="auto">on</span> &nbsp;·&nbsp; <span>h</span> hide
+</div>
+
+<div class="intro" id="intro">
+  <div class="big">HOLLOW<br>LIGHT</div>
+  <small>a fractal has no bottom.<br>fall in.<br><br>click to descend</small>
+</div>
+<div class="fail" id="fail">This piece needs WebGL2.</div>
+
+<script src="main.js"></script>
+</body>
+</html>

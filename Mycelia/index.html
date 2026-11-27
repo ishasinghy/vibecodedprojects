@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MYCELIA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,144,300;1,144,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: none; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #ring { position: fixed; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1px solid #fff;
+    border-radius: 50%; pointer-events: none; mix-blend-mode: difference; transition: width .15s, height .15s, margin .15s; }
+  #ring.on { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  #title { position: fixed; left: 28px; top: 14px; font: italic 900 38px "Fraunces", serif; color: #fff;
+    mix-blend-mode: difference; pointer-events: none; letter-spacing: -1px; }
+  #title small { font: 400 11px "Space Mono", monospace; letter-spacing: 3px; margin-left: 12px; text-transform: uppercase; opacity: .8; font-style: normal; }
+  #hud { position: fixed; left: 0; right: 0; bottom: 16px; text-align: center; color: #fff; font: 400 11px "Space Mono", monospace;
+    letter-spacing: 2px; text-transform: uppercase; mix-blend-mode: difference; pointer-events: none; transition: opacity 1.5s; }
+  #hud.hide { opacity: .12; }
+  #toast { position: fixed; right: 28px; top: 22px; color: #fff; font: italic 300 22px "Fraunces", serif;
+    mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity .6s; }
+  #toast.show { opacity: 1; }
+  #intro { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+    mix-blend-mode: difference; pointer-events: none; transition: opacity 2s; text-align: center; }
+  #intro h1 { font: italic 300 clamp(48px, 11vw, 190px) "Fraunces", serif; margin: 0; letter-spacing: -4px; }
+  #intro p { font: 400 12px "Space Mono", monospace; letter-spacing: 5px; text-transform: uppercase; margin-top: 10px; }
+  #intro.gone { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="ring"></div>
+<div id="title">mycelia<small id="stats"></small></div>
+<div id="toast"></div>
+<div id="intro"><h1>feed it</h1><p>click · hold · right-click · space</p></div>
+<div id="hud">L-hold feed A &nbsp;·&nbsp; R-hold feed B &nbsp;·&nbsp; space shockwave &nbsp;·&nbsp; scroll scale &nbsp;·&nbsp; tab palette &nbsp;·&nbsp; R reseed &nbsp;·&nbsp; esc wipe</div>
+<script src="app.js"></script>
+</body>
+</html>

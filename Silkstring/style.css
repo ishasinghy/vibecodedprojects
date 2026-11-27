@@ -1,0 +1,34 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #05020a; color: #fff; cursor: crosshair; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.title {
+  position: fixed; left: 50%; top: 4vh; transform: translateX(-50%);
+  font-family: 'Bungee Shade', cursive; font-size: clamp(30px, 8vw, 120px);
+  mix-blend-mode: difference; pointer-events: none; white-space: nowrap; opacity: .9;
+}
+.scale {
+  position: fixed; right: 28px; bottom: 54px;
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+  font-size: clamp(36px, 7vw, 100px); line-height: 1;
+  mix-blend-mode: difference; pointer-events: none; transition: letter-spacing .6s;
+}
+.keys {
+  position: fixed; left: 28px; right: 28px; bottom: 20px;
+  font-family: 'Overpass Mono', monospace; font-size: 11px; color: rgba(255,255,255,.55);
+  pointer-events: none; transition: opacity .5s;
+}
+.keys b { color: #fff; font-weight: 400; border-bottom: 1px solid rgba(255,255,255,.4); }
+.keys.off { opacity: 0; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 10; background: #05020a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  transition: opacity 1.4s, filter 1.4s;
+}
+.intro .big { font-family: 'Bungee Shade', cursive; font-size: clamp(54px, 15vw, 220px); line-height: .95; }
+.intro small {
+  margin-top: 30px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300;
+  font-size: 22px; line-height: 1.5; opacity: .7;
+}
+.intro.gone { opacity: 0; filter: blur(30px); pointer-events: none; }

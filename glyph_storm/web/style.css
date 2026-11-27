@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #07040d; color: #fff; cursor: none; }
+canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#top { position: fixed; top: 26px; left: 30px; pointer-events: none; mix-blend-mode: difference; }
+#title { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(18px, 2.6vw, 34px); line-height: .95; letter-spacing: -.01em; }
+#mode { font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; margin-top: 14px; }
+#font { font-size: 22px; margin-top: 6px; opacity: .8; }
+
+#hint {
+  position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); pointer-events: none;
+  font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: .4em; text-transform: uppercase;
+  mix-blend-mode: difference; animation: blink 2.2s ease-in-out infinite; transition: opacity 1s;
+}
+#hint.gone { opacity: 0; animation: none; }
+@keyframes blink { 50% { opacity: .2; } }
+
+#keys {
+  position: fixed; left: 30px; right: 30px; bottom: 20px; display: flex; flex-wrap: wrap; gap: 6px 22px;
+  font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  pointer-events: none; mix-blend-mode: difference; opacity: .7;
+}
+#keys b { font-weight: 400; border-bottom: 1px solid #fff; margin-right: 4px; }

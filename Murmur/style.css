@@ -1,0 +1,49 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #06040a; color: #fff; cursor: crosshair; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.title {
+  position: fixed; left: 26px; top: 14px;
+  font-family: 'Gasoek One', sans-serif; font-size: clamp(36px, 7vw, 104px); line-height: 1;
+  mix-blend-mode: difference; pointer-events: none; user-select: none;
+}
+.state {
+  position: fixed; right: 28px; top: 20px; text-align: right;
+  font-family: 'Gasoek One', sans-serif; font-size: clamp(20px, 3.4vw, 48px); line-height: 1;
+  mix-blend-mode: difference; pointer-events: none; transition: letter-spacing .5s;
+}
+.persona {
+  position: fixed; right: 30px; top: calc(20px + clamp(20px, 3.4vw, 48px) + 8px); text-align: right;
+  font-family: 'Newsreader', serif; font-style: italic; font-weight: 300; font-size: clamp(18px, 2.4vw, 32px);
+  mix-blend-mode: difference; pointer-events: none;
+}
+.typed {
+  position: fixed; left: 50%; bottom: 11vh; transform: translateX(-50%);
+  font-family: 'Newsreader', serif; font-style: italic; font-weight: 300;
+  font-size: clamp(36px, 9vw, 130px); letter-spacing: -.02em; white-space: nowrap;
+  mix-blend-mode: difference; pointer-events: none; min-height: 1em;
+}
+.typed::after {
+  content: ''; display: inline-block; width: .04em; height: .75em; margin-left: .06em;
+  background: #fff; vertical-align: -.05em; animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.keys {
+  position: fixed; left: 26px; right: 26px; bottom: 18px;
+  font-family: 'Martian Mono', monospace; font-weight: 300; font-size: 10.5px; line-height: 1.8;
+  mix-blend-mode: difference; pointer-events: none; transition: opacity .5s;
+}
+.keys span { border-bottom: 1px solid #fff; }
+.off { opacity: 0; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 10; background: #06040a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  transition: opacity 1.4s, filter 1.4s, letter-spacing 1.4s;
+}
+.intro .big { font-family: 'Gasoek One', sans-serif; font-size: clamp(56px, 17vw, 250px); line-height: 1; }
+.intro small {
+  margin-top: 28px; font-family: 'Newsreader', serif; font-style: italic; font-weight: 300;
+  font-size: clamp(20px, 3vw, 34px); line-height: 1.4; opacity: .7;
+}
+.intro.gone { opacity: 0; filter: blur(30px); letter-spacing: .3em; pointer-events: none; }
